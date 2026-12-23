@@ -2967,6 +2967,42 @@ Final Candidate</div>
       }
     },
     {
+      id: 'rfq-market-maker',
+      featured: true,
+      title: 'RFQ Market-Making Framework',
+      org: 'Evolved from the IMC Inter-IIT Tech Meet trading problem · team of 10',
+      dates: 'Oct 2026 – Dec 2026',
+      categories: ['Quant', 'Software Engineering', 'Research'],
+      summary: {
+        problem: 'A dealer must quote hundreds of formula-derived products to customers who differ in how informed they are, under position limits, breach penalties and competing dealers.',
+        built: 'A clean, tested research framework: synthetic RFQ market, multi-dealer session simulator, and a modular dealer (fair value, customer-informedness model, learned win-curve pricing, limit governor, base-netting hedger) with a paired-ablation harness.',
+        tech: 'Python, NumPy, pytest, GitHub Actions',
+        result: 'Paired ablations on 30 seeded sessions quantify what each component is worth; hedging cuts drawdown ~17x, inventory skew ~45%.'
+      },
+      resultCallout: 'Customer model recovers <b>12/12</b> hidden customer types · hedging cuts drawdown <b>~17×</b> · <b>24</b> tests, CI',
+      stack: ['Python', 'NumPy', 'pytest', 'GitHub Actions', 'Matplotlib'],
+      links: [],
+      modal: {
+        overview: `A research framework built on top of the team's Inter-IIT Tech Meet market-making work (about 670 commits from ten people, 131 of them mine). Every component of the dealer can be switched off, which is how the ablation study isolates what it is worth. Results are from a synthetic market, not competition scores.`,
+        flow: ['RFQ flow', 'Fair value (formula + AR(1) gap)', 'Customer informedness model', 'Win-curve optimiser', 'Quote', 'Governor + hedger'],
+        architecture: [
+          'Synthetic market: base martingales, derived products = public formula + mean-reverting gap, position limits, fees and per-unit breach penalties',
+          'Customers: informed / dumb / normal types hidden from dealers; square-root price impact, half of it landing before the match',
+          'Dealer: online per-customer adverse-selection estimate (shrunk regression), online-learned win curve, quadratic inventory-risk charge, limit governor with same-interval reservation, base-netting hedger',
+          'Harness: seeded sessions, rival dealers, leaderboards, paired-by-seed ablations and an impact-strength sweep',
+          'Engineering: 24 unit tests, CI, one-command reproduction of every table and figure'
+        ],
+        metrics: [
+          { val: '12 / 12', lbl: 'Hidden customer types recovered after 120 intervals' },
+          { val: '+2,185', lbl: 'PnL per session from gap-aware fair value (paired, SE 106)' },
+          { val: '~17×', lbl: 'Smaller max drawdown with hedging' },
+          { val: '−45%', lbl: 'Drawdown from inventory skew' },
+          { val: '−357 → +974', lbl: 'Value of the customer model as adverse selection grows' }
+        ],
+        note: 'The first version of the simulator made the customer model look worthless because impact arrived after hedging; modelling the pre-match impact seen in the competition data fixed it. The write-up documents that and the other mistakes. The repository is private; a walkthrough is available on request.'
+      }
+    },
+    {
       id: 'orion-aurora',
       featured: true,
       title: 'Orion Aurora Platform',
@@ -3060,7 +3096,9 @@ Final Candidate</div>
       },
       resultCallout: '<b>50+</b> documented REST APIs, deployed on AWS EC2',
       stack: ['FastAPI', 'React', 'TypeScript', 'Pandas', 'NumPy', 'Docker', 'AWS EC2'],
-      links: [],
+      links: [
+        { label: 'GitHub', url: 'https://github.com/Jashnoor-gill/QuantOS', primary: true }
+      ],
       modal: {
         overview: `A quantitative research platform built and deployed on AWS EC2, supporting market data, factor research, alpha generation, and analytics behind a documented REST API.`,
         flow: ['React', 'FastAPI', 'Quant engine', 'Data / analytics', 'Portfolio optimization'],
