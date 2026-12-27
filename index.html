@@ -3121,10 +3121,42 @@ Final Candidate</div>
       }
     },
     {
+      id: 'tmmc-geospatial',
+      featured: false,
+      title: 'AEGIS Protocol – Geospatial Query Optimization',
+      org: 'TMMC algorithmic optimization challenge · team project',
+      dates: 'Team project',
+      categories: ['Optimization', 'Software Engineering'],
+      summary: {
+        problem: 'Given satellites at fixed coordinates and many disk queries, pick one satellite inside each disk so the total number of distinct satellites activated is as small as possible.',
+        built: 'A hybrid-heuristic C++ solver with density-aware preselection, future-frequency analysis, centrality scoring, satellite reuse and grid-hash spatial indexing, plus a test generator and a 3-way evaluation harness against a naive baseline and an offline oracle.',
+        tech: 'C++17, Python',
+        result: 'Reduces activated satellites by up to 95% versus the naive baseline on the repository test cases (figures reported in the repo).'
+      },
+      resultCallout: 'Up to <b>95%</b> fewer activations than the naive baseline',
+      stack: ['C++17', 'Python', 'Grid hashing', 'Computational geometry', 'Heuristic search'],
+      links: [
+        { label: 'GitHub', url: 'https://github.com/Jashnoor-gill/tmmc-geospatial-query-optimization', primary: true }
+      ],
+      modal: {
+        overview: `A team entry to a satellite-stream minimization challenge. The repository keeps the full commit history and credits the original authors; it is a team project and I do not claim sole authorship.`,
+        flow: ['Disk queries', 'Grid-hash index', 'Density-aware preselection', 'Reuse and centrality scoring', 'Selected satellites'],
+        architecture: [
+          'Spatial index: hybrid grid hashing to find the satellites inside each query disk quickly',
+          'Selection: density-aware preselection, future-frequency analysis and centrality scoring, with active reuse of already-activated satellites',
+          'Evaluation: generated discriminating test cases and a runner comparing the solver, a naive baseline and an offline oracle estimate of the best achievable score'
+        ],
+        features: [
+          'Score is the oracle minimum divided by the solver activations, scaled to the maximum points',
+          'Includes the problem statement, metric notes and a presentation'
+        ]
+      }
+    },
+    {
       id: 'ewaste-pcb',
       featured: false,
       title: 'AI-Powered Smart E-Waste Segregation & PCB Depopulation System',
-      org: 'Open-source hardware project',
+      org: 'Open-source hardware project · team project',
       dates: 'Jul 2025 – Dec 2025',
       categories: ['AI/ML', 'Computer Vision', 'Software Engineering'],
       summary: {
@@ -3136,7 +3168,7 @@ Final Candidate</div>
       resultCallout: '<b>93%</b> accuracy across <b>8</b> e-waste categories',
       stack: ['Raspberry Pi', 'ResNet50', 'PyTorch', 'OpenCV', 'Servo actuation', 'Ultrasonic sensing', 'Web dashboard'],
       links: [
-        { label: 'GitHub', url: 'https://github.com/Jashnoor-gill/Open-Source-AI-Based-Smart-Bin-and-PCB-Depopulation-System-for-E-Waste-Segregation', primary: true }
+        { label: 'GitHub', url: 'https://github.com/Jashnoor-gill/ai-smart-bin-pcb-depopulation', primary: true }
       ],
       modal: {
         overview: `An open-source hardware system combining AI-based e-waste segregation with a PCB depopulation setup for component recovery — spanning machine learning, computer vision, embedded systems, electronics, and sustainable engineering.`,
