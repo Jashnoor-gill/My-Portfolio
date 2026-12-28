@@ -212,8 +212,7 @@
     position:relative;
     z-index:2;
     width:100%;
-    max-width:340px;
-    aspect-ratio:3/4;
+    max-width:460px;
     border-radius:22px;
     background:linear-gradient(160deg, rgba(109,123,255,0.12), rgba(155,124,255,0.06));
     border:1px solid rgba(148,163,199,0.10);
@@ -231,13 +230,20 @@
   .hero-photo-frame img{
     display:block;
     width:calc(100% - 52px);
-    height:calc(100% - 52px);
-    margin:26px;
+    height:auto;
+    margin:26px 26px 12px;
     border-radius:12px;
     object-fit:cover;
     object-position:center;
-    opacity:0.92;
+    opacity:0.96;
   }
+  .hero-photo-caption{
+    position:relative; z-index:3;
+    padding:0 26px 18px;
+    font-size:13px; line-height:1.45;
+    color:var(--text-dim, #aeb6d3);
+  }
+  .hero-photo-caption b{color:#e6e9f7; font-weight:600;}
   .photo-placeholder{
     position:absolute; inset:14px;
     border:1.5px dashed rgba(148,163,199,0.35);
@@ -1227,7 +1233,7 @@
     .nav-toggle{display:block;}
     .hero-grid{grid-template-columns:1fr; gap:64px;}
     .hero-photo-wrap{order:-1;}
-    .hero-photo-frame{max-width:260px;}
+    .hero-photo-frame{max-width:340px;}
     .orbital-wrap{inset:-40px;}
     .orbital-label{display:none;}
     .hero-pipeline{gap:0;}
@@ -1418,7 +1424,8 @@
         </div>
 
         <div class="hero-photo-frame">
-          <img src="myimage.jpeg" alt="Jashnoor Singh" />
+          <img src="inter-iit-team.jpeg" alt="Jashnoor Singh (centre) with the IIT Mandi team at the Inter-IIT Tech Meet 15" />
+          <div class="hero-photo-caption"><b>Inter-IIT Tech Meet 15</b> &middot; IIT Mandi ranked <b>6th of 23 IITs</b>; <b>9th</b> in the IMC problem statement (quant + software)</div>
         </div>
       </div>
     </div>
@@ -1715,7 +1722,7 @@ Final Candidate</div>
                   <p>Working on both technical and outreach activities gave me experience in understanding that building a technical community requires more than just conducting sessions. It also requires <strong>engagement, communication, and effective event execution</strong>.</p>
 
                   <h3>05 — Inter-IIT Tech Meet</h3>
-                  <p>I was part of the team representing <strong>IIT Mandi at the Inter-IIT Tech Meet 15</strong>, competing against students from other IITs. Our team <strong>ranked 6th</strong> in the IMC market-making problem.</p>
+                  <p>I was part of the team representing <strong>IIT Mandi at the Inter-IIT Tech Meet 15</strong>, competing against students from other IITs. IIT Mandi <strong>ranked 6th among all 23 IITs</strong> overall, and our team placed <strong>9th in the IMC problem statement</strong>, a market-making problem that combined quantitative modelling with software engineering.</p>
                   <p>This was an opportunity to apply the quantitative problem-solving skills developed through the club in a competitive inter-institute environment.</p>
                   <p>The experience involved working under time constraints, collaborating with teammates, and translating quantitative concepts into practical solutions.</p>
 
@@ -1726,7 +1733,7 @@ Final Candidate</div>
                       <tr><td>Teaching</td><td>Conducted quantitative-finance sessions for junior students</td></tr>
                       <tr><td>Competitions</td><td>Helped organize speed-mathematics and quant events</td></tr>
                       <tr><td>Outreach</td><td>Supported marketing and participant engagement</td></tr>
-                      <tr><td>Representation</td><td>Represented IIT Mandi at Inter-IIT Tech Meet 15 (team ranked 6th)</td></tr>
+                      <tr><td>Representation</td><td>Represented IIT Mandi at Inter-IIT Tech Meet 15 (6th of 23 IITs; 9th in the IMC problem statement)</td></tr>
                     </tbody>
                   </table>
 
@@ -2650,9 +2657,9 @@ Final Candidate</div>
       stats: [{ v: 'State Champion', k: 'Result' }, { v: 'Rank 2', k: 'North India' }, { v: 'International', k: 'Represented India' }]
     },
     {
-      metric: '6th',
-      event: 'Inter-IIT Tech Meet 15 (IMC problem)',
-      stats: [{ v: '6th', k: 'Team rank' }, { v: 'IIT Mandi', k: 'Represented' }, { v: '10', k: 'Team size' }]
+      metric: '6th of 23',
+      event: 'Inter-IIT Tech Meet 15',
+      stats: [{ v: '6th of 23 IITs', k: 'IIT Mandi overall' }, { v: '9th', k: 'IMC problem statement (quant + software)' }, { v: '10', k: 'Team size' }]
     },
     {
       metric: '1st & 2nd',
